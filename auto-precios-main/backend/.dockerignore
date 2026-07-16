@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/fixtures/*.xlsx
+tests/fixtures/templates/
+.venv/
+venv/

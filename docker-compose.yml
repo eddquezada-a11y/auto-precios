@@ -1,0 +1,28 @@
+services:
+  api:
+    build: ./backend
+    # Un solo worker (store de sesiones en memoria). Accesible internamente como api:8000.
+    expose:
+      - "8000"
+    environment:
+      # En producción el SPA va por el mismo origen (nginx), así CORS no aplica.
+      # Si expones el API directo a otro origen, lístalo aquí (coma-separado).
+      FRONTEND_ORIGINS: ""
+      # Persistencia de los parámetros manuales de Acero al carbón (Mejora #1).
+      ACERO_PARAMS_PATH: /data/acero_params.json
+    volumes:
+      # Volumen nombrado: los parámetros sobreviven a `docker compose up/down`.
+      # OJO: `docker compose down -v` SÍ borra este volumen.
+      - acero_data:/data
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  acero_data:
